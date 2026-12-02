@@ -233,3 +233,32 @@ test('career chart matches the profile data (desktop)', async ({page}) => {
   // Each skill has an icon
   await expect(page.locator('.expertise:visible .skill-icon')).toHaveCount(profile.skills.en.length);
 });
+
+for (const width of [1024, 1280, 1366, 1440, 1920]) {
+  test(`hero name is not covered by the portrait (en, ${width}px)`, async ({page}) => {
+    await page.setViewportSize({width, height: 860});
+    await page.emulateMedia({reducedMotion: 'reduce'});
+    await page.goto('./');
+    await page.getByRole('button', {name: 'English'}).click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await page.waitForTimeout(500);
+    const covered = await page.evaluate(async () => {
+      await document.fonts.ready;
+      const name = document.querySelector('.hero-name .giant .i-en')!.getBoundingClientRect();
+      const img = document.querySelector<HTMLImageElement>('.hero-portrait img')!;
+      const box = img.getBoundingClientRect();
+      const c = document.createElement('canvas'); c.width = box.width; c.height = box.height;
+      const ctx = c.getContext('2d')!; const im = new Image(); im.src = img.currentSrc; await im.decode();
+      const s = Math.min(box.width / im.naturalWidth, box.height / im.naturalHeight);
+      const dw = im.naturalWidth * s, dh = im.naturalHeight * s;
+      ctx.drawImage(im, (box.width - dw) / 2, box.height - dh, dw, dh);
+      const y0 = Math.max(0, Math.floor(name.top - box.top)), y1 = Math.min(Math.floor(box.height) - 1, Math.ceil(name.bottom - box.top));
+      if (y1 <= y0) return 0;
+      const W = Math.floor(box.width), d = ctx.getImageData(0, y0, W, y1 - y0).data;
+      let edge = Infinity;
+      for (let y = 0; y < y1 - y0; y += 2) for (let x = 0; x < W; x++) if (d[(y * W + x) * 4 + 3] > 40) { edge = Math.min(edge, x); break; }
+      return Math.max(0, name.right - (box.left + edge));
+    });
+    expect(covered).toBeLessThanOrEqual(0);
+  });
+}
