@@ -57,7 +57,6 @@ function html(l) {
     esc(p.location[l]),
     contact.approved && contact.email ? `<bdi dir="ltr">${esc(contact.email)}</bdi>` : '',
     contact.approved && contact.phone ? `<bdi dir="ltr">${esc(contact.phone)}</bdi>` : '',
-    url ? `<bdi dir="ltr">${esc(url.replace(/^https:\/\//, ''))}</bdi>` : '',
   ].filter(Boolean);
   return `<!doctype html><html lang="${l}" dir="${t('rtl', 'ltr')}"><head><meta charset="utf-8"><title>${esc(p.name[l])} — CV</title>
 <style>${fontCss}
@@ -67,9 +66,10 @@ body{margin:0;font-family:"Plex Arabic",sans-serif;color:#1a1a1a;font-size:9.6pt
 header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:8px;border-bottom:2px solid #111}
 h1{margin:0;font-size:22pt;line-height:1.2;font-weight:700;letter-spacing:${t('0', '-.01em')}}
 .title{margin:2px 0 0;font-size:12pt;font-weight:600;color:#333}
-.contact{margin:6px 0 0;color:#444;font-size:9.5pt}
+.contact{margin:3px 0 0;color:#444;font-size:9.5pt}
 .qr{text-align:center;font-size:7.5pt;color:#444}
-.qr img{width:27mm;height:27mm;display:block}
+.qr img{width:22mm;height:22mm;display:block}
+.nowrap{white-space:nowrap}
 h2{margin:10px 0 4px;font-size:10.6pt;font-weight:700;text-transform:${t('none', 'uppercase')};letter-spacing:${t('0', '.04em')};border-bottom:1px solid #bbb;padding-bottom:2px}
 h3{margin:0;font-size:10.5pt;font-weight:700}
 p{margin:0}
@@ -84,8 +84,9 @@ li{margin:1px 0}
 <header><div>
 <h1>${esc(p.name[l])}</h1>
 <p class="title">${esc(p.title[l])}</p>
-<p class="contact">${[...contactBits, `${t('الجنسية', 'Nationality')}: ${esc(p.nationality[l])}`].join(' &nbsp;|&nbsp; ')}</p>
-</div>${qrDataUrl ? `<div class="qr"><img src="${qrDataUrl}" alt="QR"><bdi dir="ltr">${esc(url.replace(/^https:\/\//, ''))}</bdi></div>` : ''}</header>
+<p class="contact">${contactBits.join(' &nbsp;|&nbsp; ')}</p>
+<p class="contact">${[`${t('الجنسية', 'Nationality')}: ${esc(p.nationality[l])}`, url ? `${t('الموقع الشخصي', 'Portfolio')}: <bdi dir="ltr" class="nowrap">${esc(url.replace(/^https:\/\//, ''))}</bdi>` : ''].filter(Boolean).join(' &nbsp;|&nbsp; ')}</p>
+</div>${qrDataUrl ? `<div class="qr"><img src="${qrDataUrl}" alt="QR code: ${esc(url)}"></div>` : ''}</header>
 
 <h2>${t('النبذة المهنية', 'Professional Summary')}</h2>
 <p>${esc(p.summary[l])}</p>
