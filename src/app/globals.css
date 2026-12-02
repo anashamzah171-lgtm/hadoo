@@ -117,7 +117,8 @@ html[dir="rtl"] .progress { transform-origin: right; }
   .nav-links a { padding: 6px 12px; font-size: 13.5px; }
   .lang-toggle { margin-inline-start: auto; }
 }
-@media (max-width: 419px) { .brand-name { display: none; } }
+/* Narrow phones: hide the name visually but keep it as the link's accessible name */
+@media (max-width: 419px) { .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 
 /* ---------- type ---------- */
 .h2 {
@@ -267,6 +268,54 @@ html[lang="ar"] .hero-name .rest { font-family: var(--font-ar); letter-spacing: 
 .nf-code { margin: 0; color: var(--fg); font: 800 clamp(5rem, 3rem + 10vw, 9rem)/1 var(--font-latin); font-stretch: 108%; letter-spacing: -.03em; }
 .nf p { margin: 0; }
 .nf .ctas { justify-content: center; margin-top: 8px; }
+/* ---------- graphics ---------- */
+.expertise li { position: relative; flex-direction: column; align-items: flex-start; gap: 14px; padding: 22px 22px 24px; }
+.expertise .idx { position: absolute; top: 18px; inset-inline-end: 18px; }
+.skill-icon {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
+  border: 1px solid #2a2a2a; background: linear-gradient(160deg, #161616, #0c0c0c); color: #e5e5e5;
+  transition: border-color .3s, color .3s, transform .45s var(--ease-out);
+}
+@media (hover: hover) { .expertise li:hover .skill-icon { border-color: #4a4a4a; color: #fff; transform: translateY(-2px); } }
+.skill-text { line-height: 1.5; }
+
+/* hero: faint dot grid behind the portrait, fading out (static, no scroll cost) */
+.hero-panel::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0;
+  background-image: radial-gradient(#333 1px, transparent 1.3px); background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(55% 65% at 68% 40%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(55% 65% at 68% 40%, #000 0%, transparent 75%);
+}
+html[dir="rtl"] .hero-panel::before {
+  -webkit-mask-image: radial-gradient(55% 65% at 32% 40%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(55% 65% at 32% 40%, #000 0%, transparent 75%);
+}
+
+/* experience: connector line through the numbered circles */
+.timeline { position: relative; isolation: isolate; }
+.timeline::before {
+  content: ""; position: absolute; z-index: -1; top: 48px; bottom: 48px; width: 1px;
+  inset-inline-start: calc(clamp(20px, 3vw, 28px) + 23px);
+  background: linear-gradient(to bottom, #3a3a3a, #1a1a1a);
+}
+
+/* career chart (left column of Experience): to scale, newest at top */
+.career { position: relative; height: 420px; margin: 44px 0 0; }
+.career-axis, .career-bars { list-style: none; margin: 0; padding: 0; }
+.career-axis li {
+  position: absolute; inset-inline: 0; transform: translateY(-50%);
+  display: flex; align-items: center; gap: 10px; font: 500 12px/1 var(--font-latin); color: var(--dim);
+}
+.career-axis li::after { content: ""; flex: 1; height: 1px; background: #161616; }
+.career-bars li { position: absolute; inset-inline-start: 58px; inset-inline-end: 0; display: flex; align-items: center; gap: 14px; }
+.career-bar { flex: none; width: 10px; height: 100%; border-radius: 6px; background: linear-gradient(to bottom, #e5e5e5, #8a8a8a); min-height: 10px; }
+.career-bars li.current .career-bar { background: linear-gradient(to bottom, #4ade80, #16a34a); }
+.career-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #e5e5e5; background: var(--bg); }
+.career-bars li.milestone { height: 0; }
+.career-label { display: flex; flex-direction: column; line-height: 1.3; font-size: 12.5px; color: var(--dim); white-space: nowrap; }
+.career-label strong { color: var(--fg); font-size: 14px; font-weight: 600; }
+@media (max-width: 1023px) { .career { display: none; } } /* cards carry the same info on small screens */
+
 .expertise .idx { color: var(--dim); font: 500 13px/1 var(--font-latin); }
 
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }

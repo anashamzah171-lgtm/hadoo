@@ -217,3 +217,19 @@ test('accounting skills grid has no empty cells at desktop width', async ({page}
   const items = await page.locator('.expertise:visible > li').count();
   expect(items % cols).toBe(0);
 });
+
+test('career chart matches the profile data (desktop)', async ({page}) => {
+  const profile = JSON.parse(fs.readFileSync('src/data/profile.json', 'utf8'));
+  await page.setViewportSize({width: 1440, height: 900});
+  await page.goto('./');
+  const bars = page.locator('.career-bars > li:not(.milestone)');
+  await expect(bars).toHaveCount(profile.experience.length);
+  await expect(page.locator('.career-bars > li.current')).toHaveCount(profile.experience.filter((e: {end: string | null}) => !e.end).length);
+  // Newest role is drawn highest; no future years on the axis
+  const tops = await bars.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().top));
+  expect([...tops].sort((a, b) => a - b)).toEqual(tops);
+  const years = (await page.locator('.career-axis li').allTextContents()).map(Number);
+  expect(Math.max(...years)).toBeLessThanOrEqual(new Date().getFullYear());
+  // Each skill has an icon
+  await expect(page.locator('.expertise:visible .skill-icon')).toHaveCount(profile.skills.en.length);
+});

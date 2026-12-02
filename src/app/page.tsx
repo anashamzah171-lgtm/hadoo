@@ -4,6 +4,7 @@ import p from '../data/profile.json';
 import contact from '../data/contact.public.json';
 import LangToggle from '../components/LangToggle';
 import Motion from '../components/Motion';
+import {SkillIcon, CareerChart} from '../components/Graphics';
 import {T, Both, asset, range, type Bi, type Lang} from '../lib/i18n';
 
 /* ---------- build-time data ---------- */
@@ -102,15 +103,16 @@ function SectionHead({eyebrow, title, id}: {eyebrow: Bi; title: Bi; id: string})
   );
 }
 
-function Logo({id, className = ''}: {id: string; className?: string}) {
+/** `decorative` when the name is already written next to the logo (empty alt, no duplicate announcement). */
+function Logo({id, className = '', decorative = false}: {id: string; className?: string; decorative?: boolean}) {
   const l = LOGOS[id];
+  const label = decorative ? {} : {'data-alt-ar': l.name.ar, 'data-alt-en': l.name.en};
   return (
     <img
       className={className}
       src={asset(`/images/logos/${l.file}`)}
-      alt={l.name.ar}
-      data-alt-ar={l.name.ar}
-      data-alt-en={l.name.en}
+      alt={decorative ? '' : l.name.ar}
+      {...label}
       loading="lazy"
       decoding="async"
     />
@@ -137,7 +139,7 @@ export default function Page() {
 
       <header className="nav">
         <div className="wrap nav-inner">
-          <a className="brand" href="#top" aria-label={p.name.ar} data-label-ar={p.name.ar} data-label-en={p.name.en}>
+          <a className="brand" href="#top">
             <span className="brand-mark" aria-hidden="true">AB</span>
             <span className="brand-name"><T v={p.name} /></span>
           </a>
@@ -239,6 +241,13 @@ export default function Page() {
           <div className="split">
             <div className="sticky">
               <SectionHead id="exp-h" eyebrow={{ar: 'الخبرات', en: 'Experience'}} title={{ar: 'الخبرات المهنية', en: 'Professional experience'}} />
+              <CareerChart
+                experience={exp}
+                gradYear={p.education.year}
+                school={{ar: 'الكلية التقنية', en: 'Technical College'}}
+                short={{atai: {ar: 'ثير مال اير', en: 'ATAI'}, namaa: {ar: 'نماء المنورة', en: 'Namaa'}, 'al-otair': {ar: 'العطير', en: 'Al-Otair'}}}
+                buildDate={new Date().toISOString().slice(0, 10)}
+              />
             </div>
             <ol className="timeline" role="list" data-stagger>
               {exp.map((e, i) => (
@@ -252,7 +261,7 @@ export default function Page() {
                         <p className="meta"><time dateTime={e.start}><T v={range(e.start, e.end)} /></time></p>
                       </div>
                       {LOGOS[e.id] ? (
-                        <span className="logo-tile"><Logo id={e.id} /></span>
+                        <span className="logo-tile"><Logo id={e.id} decorative /></span>
                       ) : (
                         <span className="logo-tile text" aria-hidden="true"><T v={{ar: e.company.ar.replace(/^شركة\s+/, '').slice(0, 1), en: e.company.en.slice(0, 1)}} /></span>
                       )}
@@ -284,7 +293,7 @@ export default function Page() {
                   <T v={{ar: `تقدير ${p.education.grade.ar}`, en: `Grade: ${p.education.grade.en}`}} />
                 </p>
               </div>
-              <span className="logo-tile"><Logo id="tvtc" /></span>
+              <span className="logo-tile"><Logo id="tvtc" decorative /></span>
             </article>
           </div>
         </section>
@@ -295,7 +304,11 @@ export default function Page() {
           <Both render={(l) => (
             <ol className="expertise" role="list" data-stagger>
               {p.skills[l].map((s, i) => (
-                <li key={s}><span className="idx" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{s}</li>
+                <li key={s}>
+                  <SkillIcon skillEn={p.skills.en[i]} />
+                  <span className="skill-text">{s}</span>
+                  <span className="idx" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                </li>
               ))}
             </ol>
           )} />
@@ -307,7 +320,7 @@ export default function Page() {
                 {p.software.map((s) => (
                   <li key={s.id}>
                     {LOGOS[s.id] ? (
-                      <span className="logo-tile sm"><Logo id={s.id} /></span>
+                      <span className="logo-tile sm"><Logo id={s.id} decorative /></span>
                     ) : (
                       <span className="logo-tile sm text" aria-hidden="true"><T v={{ar: s.ar.slice(0, 1), en: s.en.slice(0, 1)}} /></span>
                     )}
