@@ -1,0 +1,184 @@
+{
+  "name": {
+    "ar": "عبدالهادي خليل بخش",
+    "en": "Abdulhadi Khalil Bakhsh"
+  },
+  "title": {
+    "ar": "محاسب",
+    "en": "Accountant"
+  },
+  "location": {
+    "ar": "المدينة المنورة، المملكة العربية السعودية",
+    "en": "Madinah, Saudi Arabia"
+  },
+  "nationality": {
+    "ar": "سعودي",
+    "en": "Saudi Arabian"
+  },
+  "summary": {
+    "ar": "محاسب سعودي يتمتع بخبرة تزيد عن أربع سنوات في المحاسبة والتحصيل المالي، حاصل على دبلوم المحاسبة بتقدير ممتاز ومعدل 4.63 من 5. خبرة في التسويات البنكية ومطابقة الحسابات والقيود اليومية ومتابعة الإيرادات والمصروفات والجرد.",
+    "en": "Saudi accountant with over four years of experience in accounting and financial collection. Holds a Diploma in Accounting with an excellent GPA of 4.63/5. Experienced in bank and account reconciliation, journal entries, revenue and expense monitoring, and inventory counts."
+  },
+  "objective": {
+    "ar": "أسعى إلى توظيف معرفتي ومهاراتي المحاسبية في بيئة عمل احترافية والمساهمة في تحقيق أهداف المنشأة وتطوير قدراتي المهنية. أتميز بالالتزام والإنتاجية وسرعة التعلم وبناء العلاقات والتكيف.",
+    "en": "Seeking to apply my accounting knowledge and experience to contribute to organisational objectives while developing professionally. I bring commitment, productivity, adaptability, interpersonal skills and a strong ability to learn."
+  },
+  "experience": [
+    {
+      "id": "namaa",
+      "company": {
+        "ar": "شركة نماء المنورة",
+        "en": "Namaa Almunawara"
+      },
+      "role": {
+        "ar": "محصل مالي ومحاسب",
+        "en": "Financial Collector & Accountant"
+      },
+      "start": "2022-02-13",
+      "end": "2025-12-31",
+      "duties": {
+        "ar": [
+          "تحصيل إيرادات المتاجر",
+          "الجرد الدوري والسنوي",
+          "إعداد تقارير التحصيل والإيداعات البنكية",
+          "مطابقة كشوف الحسابات البنكية مع سجلات التحصيل ورصد الفروقات ومعالجتها بالتنسيق مع الجهات المعنية",
+          "التسويات البنكية",
+          "متابعة المصروفات والإيرادات",
+          "تسجيل القيود اليومية",
+          "إنشاء حوالات بنكية"
+        ],
+        "en": [
+          "Collected retail store revenues",
+          "Conducted periodic and annual inventory counts",
+          "Prepared collection and bank deposit reports",
+          "Reconciled bank statements with collection records and resolved discrepancies with relevant parties",
+          "Prepared bank reconciliations",
+          "Monitored expenses and revenues",
+          "Recorded journal entries",
+          "Initiated bank transfers"
+        ]
+      }
+    },
+    {
+      "id": "al-otair",
+      "company": {
+        "ar": "مجموعة العطير للمقاولات",
+        "en": "Al-Otair Contracting Group"
+      },
+      "role": {
+        "ar": "محاسب",
+        "en": "Accountant"
+      },
+      "start": "2021-09-11",
+      "end": "2022-02-17",
+      "duties": {
+        "ar": [
+          "توجيه القيود اليومية",
+          "التسويات البنكية",
+          "إعداد الدليل المحاسبي",
+          "إعداد وتسوية المصروفات والإيرادات الدورية ومراجعة المستندات الداعمة لضمان اكتمالها وصحتها"
+        ],
+        "en": [
+          "Classified and posted journal entries",
+          "Prepared bank reconciliations",
+          "Prepared the chart of accounts",
+          "Prepared and reconciled periodic expenses and revenues and reviewed supporting documents for completeness and accuracy"
+        ]
+      }
+    }
+  ],
+  "education": {
+    "institution": {
+      "ar": "الكلية التقنية بالمدينة المنورة",
+      "en": "Technical College in Madinah"
+    },
+    "degree": {
+      "ar": "الشهادة الجامعية المتوسطة – دبلوم محاسبة",
+      "en": "Intermediate University Diploma in Accounting"
+    },
+    "year": 2020,
+    "gpa": "4.63 / 5",
+    "grade": {
+      "ar": "ممتاز",
+      "en": "Excellent"
+    }
+  },
+  "skills": {
+    "ar": [
+      "إصدار الفواتير",
+      "التسويات البنكية",
+      "مطابقة الحسابات",
+      "إعداد القيود اليومية",
+      "الجرد الدوري والسنوي",
+      "تحصيل الإيرادات",
+      "إعداد تقارير التحصيل والإيداعات",
+      "متابعة المصروفات والإيرادات",
+      "إعداد الدليل المحاسبي",
+      "الحوالات البنكية"
+    ],
+    "en": [
+      "Invoice issuing",
+      "Bank reconciliation",
+      "Account reconciliation",
+      "Journal entry preparation",
+      "Periodic and annual inventory counts",
+      "Revenue collection",
+      "Collection and deposit reporting",
+      "Revenue and expense monitoring",
+      "Chart of accounts preparation",
+      "Bank transfers"
+    ]
+  },
+  "soft": {
+    "ar": [
+      "العمل الجماعي",
+      "الالتزام المهني",
+      "المرونة والتكيف",
+      "سرعة التعلم",
+      "بناء العلاقات المهنية",
+      "الإنتاجية"
+    ],
+    "en": [
+      "Teamwork",
+      "Professional commitment",
+      "Flexibility and adaptability",
+      "Fast learning",
+      "Professional relationship building",
+      "Productivity"
+    ]
+  },
+  "software": [
+    {
+      "id": "excel",
+      "ar": "مايكروسوفت إكسل",
+      "en": "Microsoft Excel"
+    },
+    {
+      "id": "odoo",
+      "ar": "أودو",
+      "en": "Odoo"
+    },
+    {
+      "id": "smacc",
+      "ar": "سماك",
+      "en": "SMACC"
+    },
+    {
+      "id": "taqaddam",
+      "ar": "تقدم",
+      "en": "Taqaddam"
+    }
+  ],
+  "languages": {
+    "ar": [
+      "العربية — ممتاز",
+      "الإنجليزية — جيد",
+      "الأوردو — جيد جدًا"
+    ],
+    "en": [
+      "Arabic — Excellent",
+      "English — Good",
+      "Urdu — Very Good"
+    ]
+  }
+}

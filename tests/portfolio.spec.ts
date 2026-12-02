@@ -1,0 +1,184 @@
+import {test, expect, type Page} from '@playwright/test';
+import fs from 'node:fs';
+import path from 'node:path';
+import {BASE_PATH} from '../playwright.config';
+
+const AR_NAME = 'عبدالهادي خليل بخش';
+const EN_NAME = 'Abdulhadi Khalil Bakhsh';
+const WIDTHS = [320, 390, 768, 1280, 1440];
+
+async function toEnglish(page: Page) {
+  await page.getByRole('button', {name: 'English'}).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+}
+
+test('Arabic is the default, RTL', async ({page}) => {
+  await page.goto('./');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+  await expect(page.getByRole('heading', {level: 1, name: AR_NAME})).toBeVisible();
+  await expect(page.getByRole('button', {name: 'English'})).toBeVisible();
+});
+
+test('language switching is complete and persists', async ({page}) => {
+  await page.goto('./');
+  await toEnglish(page);
+  await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+  await expect(page.getByRole('heading', {level: 1, name: EN_NAME})).toBeVisible();
+  await expect(page).toHaveTitle(/Abdulhadi Khalil Bakhsh/);
+  await expect(page.locator('.hero-portrait img')).toHaveAttribute('alt', `Portrait of ${EN_NAME}`);
+  // No Arabic-only content visible in English mode
+  expect(await page.locator('.i-ar:visible').count()).toBe(0);
+
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+  await expect(page.getByRole('heading', {level: 1, name: EN_NAME})).toBeVisible();
+
+  await page.getByRole('button', {name: 'العربية'}).click();
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  expect(await page.locator('.i-en:visible').count()).toBe(0);
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+});
+
+test('keyboard: skip link first, toggle works with Enter, focus visible', async ({page}) => {
+  await page.goto('./');
+  await page.keyboard.press('Tab');
+  const skip = page.locator('.skip');
+  await expect(skip).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#main$/);
+
+  await page.goto('./');
+  const toggle = page.getByRole('button', {name: 'English'});
+  for (let i = 0; i < 20 && !(await toggle.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press('Tab');
+  await expect(toggle).toBeFocused();
+  const outline = await toggle.evaluate((el) => getComputedStyle(el).outlineStyle);
+  expect(outline).not.toBe('none');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+});
+
+for (const lang of ['ar', 'en'] as const) {
+  for (const width of WIDTHS) {
+    test(`layout ${lang} @ ${width}px: no horizontal overflow + screenshot`, async ({page}) => {
+      await page.setViewportSize({width, height: 900});
+      await page.emulateMedia({reducedMotion: 'reduce'});
+      await page.goto('./');
+      if (lang === 'en') await toEnglish(page);
+      await page.evaluate(() => document.fonts.ready);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(overflow).toBeLessThanOrEqual(0);
+      await expect(page.getByRole('heading', {level: 1})).toBeVisible();
+      await page.screenshot({path: `docs/screenshots/${lang}-${width}.png`, fullPage: true});
+    });
+  }
+}
+
+test('all images and assets load from the sub-path', async ({page}) => {
+  const failures: string[] = [];
+  const outside: string[] = [];
+  page.on('response', (r) => { if (r.status() >= 400) failures.push(`${r.status()} ${r.url()}`); });
+  page.on('request', (r) => {
+    const u = new URL(r.url());
+    if (u.hostname === 'localhost' && !u.pathname.startsWith(BASE_PATH + '/')) outside.push(u.pathname);
+  });
+  await page.goto('./');
+  // Load lazy images
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 30)); }
+  });
+  await page.waitForLoadState('networkidle');
+  const broken = await page.$$eval('img', (imgs) => imgs.filter((i) => !(i.complete && i.naturalWidth > 0) && i.offsetParent !== null).map((i) => i.src));
+  expect(broken).toEqual([]);
+  expect(failures).toEqual([]);
+  expect(outside).toEqual([]);
+  // Expected logos present (Taqaddam intentionally has no logo)
+  for (const id of ['namaa', 'al-otair', 'tvtc', 'excel', 'odoo', 'smacc']) {
+    expect(await page.locator(`img[src$="/images/logos/${id}.webp"]`).count()).toBeGreaterThan(0);
+  }
+});
+
+test('CV downloads are real PDFs', async ({page, request}) => {
+  await page.goto('./');
+  const links = page.locator('a.cv-card[download]');
+  await expect(links).toHaveCount(2);
+  for (const href of await links.evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href))) {
+    const res = await request.get(href);
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toContain('application/pdf');
+    expect((await res.body()).subarray(0, 5).toString()).toBe('%PDF-');
+  }
+  const [download] = await Promise.all([page.waitForEvent('download'), links.first().click()]);
+  expect(download.suggestedFilename()).toMatch(/Abdulhadi-Bakhsh-CV-(AR|EN)\.pdf/);
+});
+
+test('reduced motion disables animations', async ({page}) => {
+  await page.emulateMedia({reducedMotion: 'reduce'});
+  await page.goto('./');
+  expect(await page.locator('.hero-copy').evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
+});
+
+test('no private data and no indexing in build output', async () => {
+  const out = path.resolve('out');
+  const files: string[] = [];
+  const walk = (d: string) => fs.readdirSync(d, {withFileTypes: true}).forEach((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : files.push(path.join(d, e.name))));
+  walk(out);
+  expect(files.some((f) => /contact\.json$|private/.test(path.relative(out, f)))).toBe(false);
+
+  const privPath = path.resolve('private/contact.json');
+  if (fs.existsSync(privPath)) {
+    const priv = JSON.parse(fs.readFileSync(privPath, 'utf8'));
+    const secrets = [priv.dateOfBirth, ...(priv.approvedForPublication ? [] : [priv.email, priv.phone])].filter(Boolean).map(String);
+    for (const f of files.filter((f) => /\.(html|txt|js|json|css)$/.test(f))) {
+      const text = fs.readFileSync(f, 'utf8');
+      for (const s of secrets) expect(text.includes(s), `private value leaked into ${path.relative(out, f)}`).toBe(false);
+    }
+  }
+  const html = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
+  if (process.env.NEXT_PUBLIC_ALLOW_INDEXING !== 'true') expect(html).toMatch(/<meta name="robots" content="noindex, nofollow"/);
+});
+
+test('root outside the sub-path is not served (Pages-like)', async ({request}) => {
+  const res = await request.get(`http://localhost:4173/_next/does-not-exist`);
+  expect(res.status()).toBe(404);
+});
+
+test('scroll reveal: content becomes visible once and stays visible', async ({page}) => {
+  await page.emulateMedia({reducedMotion: 'no-preference'});
+  await page.goto('./');
+  await expect(page.locator('html')).toHaveClass(/\bjs\b/);
+  const block = page.locator('#contact .sec-head');
+  await block.scrollIntoViewIfNeeded();
+  await expect(block).toHaveClass(/\bin\b/);
+  await expect.poll(() => block.evaluate((el) => +getComputedStyle(el).opacity)).toBe(1);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(block).toHaveClass(/\bin\b/); // no re-hiding when scrolling back up
+});
+
+test('mobile menu is reachable and nav highlights the current section', async ({page}) => {
+  await page.setViewportSize({width: 390, height: 844});
+  await page.goto('./');
+  const link = page.locator('.nav-links a[href="#education"]');
+  await expect(link).toBeVisible();
+  await link.click();
+  await expect(page).toHaveURL(/#education$/);
+  await expect(link).toHaveClass(/\bactive\b/, {timeout: 5000});
+  // Section heading is not hidden under the sticky nav
+  const navBottom = await page.locator('.nav').evaluate((n) => n.getBoundingClientRect().bottom);
+  const headTop = await page.locator('#edu-h').evaluate((h) => h.getBoundingClientRect().top);
+  expect(headTop).toBeGreaterThan(navBottom);
+});
+
+test('approved contact details are shown with working links; date of birth never is', async ({page}) => {
+  const pub = JSON.parse(fs.readFileSync('src/data/contact.public.json', 'utf8'));
+  await page.goto('./#contact');
+  if (!pub.approved) {
+    await expect(page.locator('#contact a[href^="mailto:"]')).toHaveCount(0);
+    return;
+  }
+  await expect(page.locator(`#contact a[href="mailto:${pub.email}"]`)).toBeVisible();
+  await expect(page.locator(`#contact a[href="tel:${pub.phone.replace(/\s/g, '')}"]`)).toBeVisible();
+  const priv = fs.existsSync('private/contact.json') ? JSON.parse(fs.readFileSync('private/contact.json', 'utf8')) : {};
+  if (priv.dateOfBirth) expect(await page.content()).not.toContain(priv.dateOfBirth);
+});

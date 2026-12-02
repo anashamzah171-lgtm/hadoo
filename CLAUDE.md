@@ -1,0 +1,1 @@
+Read MASTER-PROMPT.md, ASSETS.md and src/data/profile.json before changing code. The supplied reference is authoritative, temporary starter styling is not. Never invent professional information. Do not include professional memberships. Keep private/contact.json out of source control and build output. Do not deploy or publish without explicit approval. Run and report actual tests.

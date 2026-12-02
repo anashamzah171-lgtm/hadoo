@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.env*
+private/
+references/
+playwright-report/
+test-results/
+.DS_Store
+lighthouse/
+*.tsbuildinfo
+next-env.d.ts
