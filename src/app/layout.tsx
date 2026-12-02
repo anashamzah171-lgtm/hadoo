@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     ...(siteUrl ? {url: siteUrl, images: [{url: `${siteUrl.replace(/\/$/, '')}/og.png`, width: 1200, height: 630}]} : {}),
   },
   twitter: {card: 'summary_large_image'},
-  icons: {icon: `${base}/favicon.svg`},
+  icons: {icon: `${base}/favicon.svg`, apple: `${base}/apple-touch-icon.png`},
 };
 
 export const viewport: Viewport = {themeColor: '#050505', colorScheme: 'dark'};

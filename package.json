@@ -10,7 +10,8 @@
     "cv": "node scripts/generate-cv.mjs",
     "cv:verify": "node scripts/verify-cv.mjs",
     "test": "playwright test",
-    "test:all": "npm run cv:verify && playwright test"
+    "test:all": "npm run cv:verify && playwright test",
+    "qr": "node scripts/make-qr.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.0",

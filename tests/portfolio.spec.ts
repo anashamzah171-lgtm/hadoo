@@ -182,3 +182,38 @@ test('approved contact details are shown with working links; date of birth never
   const priv = fs.existsSync('private/contact.json') ? JSON.parse(fs.readFileSync('private/contact.json', 'utf8')) : {};
   if (priv.dateOfBirth) expect(await page.content()).not.toContain(priv.dateOfBirth);
 });
+
+test('custom bilingual 404 page links back home', async ({page}) => {
+  const res = await page.goto('./this-page-does-not-exist/');
+  expect(res?.status()).toBe(404);
+  await expect(page.getByRole('heading', {name: 'الصفحة غير موجودة'})).toBeVisible();
+  await page.getByRole('link', {name: 'العودة إلى الصفحة الرئيسية'}).click();
+  await expect(page.getByRole('heading', {level: 1, name: 'عبدالهادي خليل بخش'})).toBeVisible();
+});
+
+test('hero CV button downloads the CV in the active language', async ({page}) => {
+  await page.goto('./');
+  let [dl] = await Promise.all([page.waitForEvent('download'), page.locator('.ctas a[download]:visible').click()]);
+  expect(dl.suggestedFilename()).toBe('Abdulhadi-Bakhsh-CV-AR.pdf');
+  await page.getByRole('button', {name: 'English'}).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await page.waitForTimeout(600); // let the 0.38s language cross-fade (View Transition) finish
+  [dl] = await Promise.all([page.waitForEvent('download'), page.locator('.ctas a[download]:visible').click()]);
+  expect(dl.suggestedFilename()).toBe('Abdulhadi-Bakhsh-CV-EN.pdf');
+});
+
+test('structured data (schema.org Person) is valid and has no date of birth', async ({page}) => {
+  await page.goto('./');
+  const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() || '{}');
+  expect(ld['@type']).toBe('Person');
+  expect(ld.name).toBe('Abdulhadi Khalil Bakhsh');
+  expect(ld.birthDate).toBeUndefined();
+});
+
+test('accounting skills grid has no empty cells at desktop width', async ({page}) => {
+  await page.setViewportSize({width: 1440, height: 900});
+  await page.goto('./');
+  const cols = await page.locator('.expertise:visible').evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length);
+  const items = await page.locator('.expertise:visible > li').count();
+  expect(items % cols).toBe(0);
+});

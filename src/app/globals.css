@@ -244,7 +244,7 @@ html[lang="ar"] .hero-name .rest { font-family: var(--font-ar); letter-spacing: 
 .edu .meta { margin-top: 6px; }
 
 .expertise {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); /* 10 skills → 2 full rows, no empty cells */
   margin: 40px 0 0; padding: 0; list-style: none;
   border-top: 1px solid var(--line); border-inline-start: 1px solid var(--line);
 }
@@ -252,6 +252,21 @@ html[lang="ar"] .hero-name .rest { font-family: var(--font-ar); letter-spacing: 
   display: flex; gap: 14px; align-items: baseline; padding: 20px 22px; color: #dcdcdc;
   border-bottom: 1px solid var(--line); border-inline-end: 1px solid var(--line);
 }
+@media (max-width: 1023px) { .expertise { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 479px) { .expertise { grid-template-columns: 1fr; } }
+.now { display: flex; align-items: flex-start; gap: 10px; margin: 14px 0 0; font-size: 14px; color: #cfcfcf; }
+.now-dot { position: relative; flex: none; width: 8px; height: 8px; margin-top: .62em; border-radius: 50%; background: #4ade80; }
+.now-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; background: rgba(74, 222, 128, .22); }
+@media (prefers-reduced-motion: no-preference) {
+  .now { animation: hero-in 1s var(--ease-out) .34s both; }
+  /* transform/opacity only: composited, no repaint */
+  .now-dot::after { animation: pulse 2.4s ease-out infinite; }
+  @keyframes pulse { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
+}
+.nf { min-height: 100svh; display: grid; place-content: center; gap: 18px; text-align: center; padding: 24px; }
+.nf-code { margin: 0; color: var(--fg); font: 800 clamp(5rem, 3rem + 10vw, 9rem)/1 var(--font-latin); font-stretch: 108%; letter-spacing: -.03em; }
+.nf p { margin: 0; }
+.nf .ctas { justify-content: center; margin-top: 8px; }
 .expertise .idx { color: var(--dim); font: 500 13px/1 var(--font-latin); }
 
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }

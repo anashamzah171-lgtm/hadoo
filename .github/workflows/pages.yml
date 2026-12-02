@@ -15,14 +15,14 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       - id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - run: npm run build
         env:
           # Repository-aware sub-path, e.g. /abdulhadi-bakhsh-portfolio (empty for <user>.github.io repos / custom domains)
@@ -30,8 +30,8 @@ jobs:
           SITE_URL: ${{ steps.pages.outputs.base_url }}/
           # Search indexing stays off until the repository variable ALLOW_INDEXING is set to "true".
           NEXT_PUBLIC_ALLOW_INDEXING: ${{ vars.ALLOW_INDEXING || 'false' }}
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: out
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
         id: deployment

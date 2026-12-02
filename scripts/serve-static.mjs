@@ -24,7 +24,12 @@ http.createServer((req, res) => {
   let file = path.join(root, url);
   if (!file.startsWith(root)) { res.writeHead(403); return res.end(); }
   if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
-  if (!fs.existsSync(file)) { res.writeHead(404); return res.end('Not found'); }
+  if (!fs.existsSync(file)) {
+    // Like GitHub Pages: unknown paths get the site's 404.html with status 404
+    const nf = path.join(root, '404.html');
+    res.writeHead(404, {'content-type': 'text/html; charset=utf-8'});
+    return fs.existsSync(nf) ? fs.createReadStream(nf).pipe(res) : res.end('Not found');
+  }
   const type = types[path.extname(file)] || 'application/octet-stream';
   // gzip text assets like GitHub Pages does, so local Lighthouse numbers are realistic
   if (/text|javascript|json|svg/.test(type) && /\bgzip\b/.test(req.headers['accept-encoding'] || '')) {

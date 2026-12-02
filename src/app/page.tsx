@@ -46,6 +46,25 @@ const NAV: {id: string; label: Bi}[] = [
   {id: 'contact', label: {ar: 'التواصل', en: 'Contact'}},
 ];
 
+/* Search-engine profile (schema.org Person). Contact fields only when publication is approved. */
+const siteUrl = process.env.SITE_URL || undefined;
+const currentJob = p.experience.find((e) => !e.end);
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: p.name.en,
+  alternateName: p.name.ar,
+  jobTitle: p.title.en,
+  nationality: 'Saudi Arabia',
+  address: {'@type': 'PostalAddress', addressLocality: 'Madinah', addressCountry: 'SA'},
+  ...(currentJob ? {worksFor: {'@type': 'Organization', name: currentJob.company.en}} : {}),
+  alumniOf: {'@type': 'EducationalOrganization', name: p.education.institution.en},
+  knowsLanguage: ['ar', 'en', 'ur'],
+  ...(siteUrl ? {url: siteUrl, image: `${siteUrl.replace(/\/$/, '')}/og.png`} : {}),
+  ...(contact.approved && contact.email ? {email: `mailto:${contact.email}`} : {}),
+  ...(contact.approved && contact.phone ? {telephone: String(contact.phone).replace(/\s/g, '')} : {}),
+};
+
 /* ---------- small pieces ---------- */
 
 const Quill = () => (
@@ -108,10 +127,12 @@ const Chips = ({items}: {items: string[]}) => (
 
 export default function Page() {
   const exp = p.experience; // most recent first
+  const current = exp.find((e) => !e.end);
   const total = exp.length;
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(personLd).replace(/</g, '\\u003c')}} />
       <a className="skip" href="#main"><T v={{ar: 'تخطَّ إلى المحتوى', en: 'Skip to content'}} /></a>
 
       <header className="nav">
@@ -146,10 +167,23 @@ export default function Page() {
                 <span className="pill"><T v={p.title} /></span>
                 <span className="loc"><Icon name="pin" /> <T v={p.location} /></span>
               </p>
+              {current && (
+                <p className="now">
+                  <span className="now-dot" aria-hidden="true" />
+                  <T v={{ar: `حاليًا: ${current.role.ar} في ${current.company.ar}`, en: `Currently ${current.role.en} at ${current.company.en}`}} />
+                </p>
+              )}
               <p className="lead"><T v={intro} /></p>
               <div className="ctas">
                 <a className="btn btn-primary" href="#experience"><T v={{ar: 'الخبرات المهنية', en: 'View experience'}} /></a>
-                <a className="btn btn-ghost" href="#cv"><Icon name="download" /> <T v={{ar: 'السيرة الذاتية', en: 'Download CV'}} /></a>
+                {cv ? (
+                  <>
+                    <a className="btn btn-ghost i-ar" lang="ar" href={asset(`/cv/${cv.files.ar}`)} download><Icon name="download" /> تحميل السيرة الذاتية</a>
+                    <a className="btn btn-ghost i-en" lang="en" href={asset(`/cv/${cv.files.en}`)} download><Icon name="download" /> Download CV</a>
+                  </>
+                ) : (
+                  <a className="btn btn-ghost" href="#cv"><Icon name="download" /> <T v={{ar: 'السيرة الذاتية', en: 'Download CV'}} /></a>
+                )}
               </div>
             </div>
             <figure className="hero-portrait">
@@ -363,7 +397,7 @@ export default function Page() {
       <Motion />
       <footer className="footer">
         <div className="wrap footer-inner">
-          <p><T v={p.name} /> · <T v={p.title} /> · <T v={p.location} /></p>
+          <p>© {new Date().getFullYear()} <T v={p.name} /> · <T v={p.title} /> · <T v={p.location} /></p>
           <a href="#top" className="to-top"><T v={{ar: 'العودة للأعلى', en: 'Back to top'}} /> <Icon name="arrow" /></a>
         </div>
       </footer>
