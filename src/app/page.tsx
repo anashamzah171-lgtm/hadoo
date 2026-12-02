@@ -407,6 +407,21 @@ export default function Page() {
         </section>
       </main>
 
+      {/* Phones: quick actions bar, shown after the hero and hidden again at the Contact section (Motion.tsx) */}
+      <nav className="quickbar" aria-label="Quick contact" data-label-ar="تواصل سريع" data-label-en="Quick contact">
+        {contact.approved && contact.phone && (
+          <a href={`tel:${String(contact.phone).replace(/\s/g, '')}`}><Icon name="phone" /> <T v={{ar: 'اتصال', en: 'Call'}} /></a>
+        )}
+        {contact.approved && contact.email && (
+          <a href={`mailto:${contact.email}`}><Icon name="mail" /> <T v={{ar: 'البريد', en: 'Email'}} /></a>
+        )}
+        {cv && (
+          <>
+            <a className="primary i-ar" lang="ar" href={asset(`/cv/${cv.files.ar}`)} download><Icon name="download" /> السيرة الذاتية</a>
+            <a className="primary i-en" lang="en" href={asset(`/cv/${cv.files.en}`)} download><Icon name="download" /> CV</a>
+          </>
+        )}
+      </nav>
       <Motion />
       <footer className="footer">
         <div className="wrap footer-inner">

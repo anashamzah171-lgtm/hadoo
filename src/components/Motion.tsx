@@ -36,6 +36,22 @@ export default function Motion() {
     // ---- active section in nav ----
     const links = new Map<string, HTMLAnchorElement>();
     document.querySelectorAll<HTMLAnchorElement>('.nav-links a[href^="#"]').forEach((a) => links.set(a.hash.slice(1), a));
+    // ---- phones: quick-contact bar visible only between the hero and the Contact section ----
+    const hero = document.querySelector('.hero');
+    const contactSec = document.getElementById('contact');
+    if (hero && contactSec) {
+      const seen = new Map<Element, boolean>([[hero, true], [contactSec, false]]);
+      const qb = new IntersectionObserver((entries) => {
+        entries.forEach((e) => seen.set(e.target, e.isIntersecting));
+        const show = !seen.get(hero) && !seen.get(contactSec);
+        document.documentElement.classList.toggle('show-quickbar', show);
+        document.querySelector('.quickbar')?.toggleAttribute('inert', !show);
+      });
+      qb.observe(hero); qb.observe(contactSec);
+      document.querySelector('.quickbar')?.setAttribute('inert', '');
+      cleanups.push(() => qb.disconnect());
+    }
+
     const spy = new IntersectionObserver(
       (entries) => entries.forEach((e) => {
         if (!e.isIntersecting) return;

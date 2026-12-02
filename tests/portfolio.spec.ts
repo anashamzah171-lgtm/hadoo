@@ -262,3 +262,34 @@ for (const width of [1024, 1280, 1366, 1440, 1920]) {
     expect(covered).toBeLessThanOrEqual(0);
   });
 }
+
+test.describe('phone', () => {
+  test.use({viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true});
+
+  test('quick-contact bar: hidden on hero, shown mid-page, hidden at Contact', async ({page}) => {
+    const pub = JSON.parse(fs.readFileSync('src/data/contact.public.json', 'utf8'));
+    await page.goto('./');
+    const bar = page.locator('.quickbar');
+    await expect(bar).toBeHidden();
+    await page.locator('#experience').scrollIntoViewIfNeeded();
+    await expect(bar).toBeVisible();
+    if (pub.approved) {
+      await expect(bar.locator(`a[href="tel:${pub.phone.replace(/\s/g, '')}"]`)).toBeVisible();
+      await expect(bar.locator(`a[href="mailto:${pub.email}"]`)).toBeVisible();
+    }
+    await expect(bar.locator('a[download]:visible')).toHaveAttribute('href', /CV-AR\.pdf$/);
+    await page.locator('#contact').scrollIntoViewIfNeeded();
+    await expect(bar).toBeHidden();
+  });
+
+  test('tap targets in the header, menu and footer are at least 44px', async ({page}) => {
+    await page.goto('./');
+    const small = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>('.nav a, .nav button, .footer a')]
+        .filter((e) => e.offsetParent)
+        .map((e) => ({t: e.textContent?.trim(), r: e.getBoundingClientRect()}))
+        .filter((x) => x.r.height < 44 || x.r.width < 44)
+        .map((x) => `${x.t} ${Math.round(x.r.width)}x${Math.round(x.r.height)}`));
+    expect(small).toEqual([]);
+  });
+});
