@@ -194,14 +194,14 @@
   ],
   "languages": {
     "ar": [
-      "العربية — ممتاز",
-      "الإنجليزية — جيد",
-      "الأوردو — جيد جدًا"
+      "العربية",
+      "الإنجليزية",
+      "الأوردو"
     ],
     "en": [
-      "Arabic — Excellent",
-      "English — Good",
-      "Urdu — Very Good"
+      "Arabic",
+      "English",
+      "Urdu"
     ]
   }
 }

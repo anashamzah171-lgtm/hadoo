@@ -293,3 +293,32 @@ test.describe('phone', () => {
     expect(small).toEqual([]);
   });
 });
+
+test('light mode: toggles, persists across reloads, and switches back', async ({page}) => {
+  await page.goto('./');
+  const toggle = page.getByRole('button', {name: 'الوضع الفاتح'});
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  const darkBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  await toggle.click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await page.waitForTimeout(500);
+  const lightBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  expect(lightBg).not.toBe(darkBg);
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#f6f5f2');
+  await page.getByRole('button', {name: 'الوضع الفاتح'}).click();
+  await expect(page.locator('html')).not.toHaveAttribute('data-theme', 'light');
+});
+
+test('languages are listed without proficiency levels', async ({page}) => {
+  await page.goto('./');
+  const ar = (await page.locator('.langs:visible').innerText()).replace(/\s+/g, ' ').trim();
+  expect(ar).toBe('العربية الإنجليزية الأوردو');
+  await page.getByRole('button', {name: 'English'}).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await page.waitForTimeout(500);
+  const en = (await page.locator('.langs:visible').innerText()).replace(/\s+/g, ' ').trim();
+  expect(en).toBe('Arabic English Urdu');
+});

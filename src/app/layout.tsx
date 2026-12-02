@@ -27,10 +27,10 @@ export const metadata: Metadata = {
   icons: {icon: `${base}/favicon.svg`, apple: `${base}/apple-touch-icon.png`},
 };
 
-export const viewport: Viewport = {themeColor: '#050505', colorScheme: 'dark', viewportFit: 'cover'};
+export const viewport: Viewport = {themeColor: '#050505', colorScheme: 'dark light', viewportFit: 'cover'};
 
 // Runs before first paint so a saved English preference never flashes Arabic.
-const langScript = `document.documentElement.classList.add('js');try{var l=localStorage.getItem('language');if(l==='en'||l==='ar'){var h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';}}catch(e){}`;
+const langScript = `document.documentElement.classList.add('js');try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light';}catch(e){}try{var l=localStorage.getItem('language');if(l==='en'||l==='ar'){var h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';}}catch(e){}`;
 
 export default function Layout({children}: {children: ReactNode}) {
   return (

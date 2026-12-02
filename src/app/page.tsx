@@ -3,6 +3,7 @@ import path from 'node:path';
 import p from '../data/profile.json';
 import contact from '../data/contact.public.json';
 import LangToggle from '../components/LangToggle';
+import ThemeToggle from '../components/ThemeToggle';
 import Motion from '../components/Motion';
 import {SkillIcon, CareerChart} from '../components/Graphics';
 import {T, Both, asset, range, type Bi, type Lang} from '../lib/i18n';
@@ -150,6 +151,7 @@ export default function Page() {
               ))}
             </ul>
           </nav>
+          <ThemeToggle />
           <LangToggle />
         </div>
         <span className="progress" aria-hidden="true" />
@@ -337,10 +339,7 @@ export default function Page() {
               <h3 id="lang-h" className="h3"><T v={{ar: 'اللغات', en: 'Languages'}} /></h3>
               <Both render={(l) => (
                 <ul className="langs" role="list">
-                  {p.languages[l].map((x) => {
-                    const [name, level] = x.split(' — ');
-                    return <li key={x}><span>{name}</span><span className="level">{level}</span></li>;
-                  })}
+                  {p.languages[l].map((x) => <li key={x}>{x}</li>)}
                 </ul>
               )} />
             </article>
