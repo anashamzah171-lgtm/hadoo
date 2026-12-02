@@ -134,7 +134,7 @@ export default function Page() {
         <section className="hero wrap" id="top" aria-labelledby="hero-name">
           <div className="hero-panel">
             <div className="hero-copy">
-              <p className="hello"><T v={{ar: 'مرحبًا، أنا', en: "Hello, I'm"}} /> <span aria-hidden="true">👋</span></p>
+              <p className="hello"><T v={{ar: 'هلا والله، أنا', en: "Hello, I'm"}} /> <span aria-hidden="true">👋</span></p>
               <h1 id="hero-name" className="hero-name">
                 <span className="giant"><T v={firstName} /></span>{' '}
                 <span className="rest"><T v={restName} /></span>
