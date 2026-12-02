@@ -192,7 +192,7 @@ html[lang="ar"] .hero-name .rest { font-family: var(--font-ar); letter-spacing: 
 
 .logo-strip {
   grid-column: 1 / -1;
-  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; align-items: center;
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 24px; align-items: center;
   margin: 0; padding: 0; min-height: var(--strip-h); list-style: none; border-top: 1px solid #1a1a1a;
 }
 .logo-strip li { display: grid; place-items: center; height: 56px; mix-blend-mode: screen; /* on li: survives its entrance animation's stacking context */ }
@@ -298,7 +298,7 @@ html[dir="rtl"] .to-top svg { transform: scaleX(-1); }
   .hero-copy { min-height: 0; padding-block: 4px 36px; }
   /* "ABDULHADI" ≈ 6.45em wide: size it from the panel's inner width so it never forces overflow */
   .hero-name .giant { font-size: min(4.4rem, calc((100vw - 2 * var(--gutter) - 2 * clamp(20px, 6vw, 96px) - 6px) / 6.6)); }
-  .logo-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 12px; }
+  .logo-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 12px; }
   .split, .grid-3, .cv-grid { grid-template-columns: 1fr; }
   .grid-3 > :first-child { grid-column: auto; }
   .sticky { position: static; }
@@ -338,7 +338,7 @@ html[dir="rtl"] .to-top svg { transform: scaleX(-1); }
   .logo-strip li { animation: hero-in .9s var(--ease-out) both; }
   .logo-strip li:nth-child(1) { animation-delay: .55s; } .logo-strip li:nth-child(2) { animation-delay: .61s; }
   .logo-strip li:nth-child(3) { animation-delay: .67s; } .logo-strip li:nth-child(4) { animation-delay: .73s; }
-  .logo-strip li:nth-child(5) { animation-delay: .79s; } .logo-strip li:nth-child(6) { animation-delay: .85s; }
+  .logo-strip li:nth-child(5) { animation-delay: .79s; } .logo-strip li:nth-child(6) { animation-delay: .85s; } .logo-strip li:nth-child(7) { animation-delay: .91s; }
   @keyframes hero-in { from { opacity: 0; transform: translateY(22px); } }
   @keyframes hero-name { from { opacity: 0; transform: translateY(36px); } }
   @keyframes hero-portrait { from { transform: translateY(40px) scale(.97); } }

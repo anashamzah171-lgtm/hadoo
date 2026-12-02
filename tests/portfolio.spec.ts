@@ -94,7 +94,7 @@ test('all images and assets load from the sub-path', async ({page}) => {
   expect(failures).toEqual([]);
   expect(outside).toEqual([]);
   // Expected logos present (Taqaddam intentionally has no logo)
-  for (const id of ['namaa', 'al-otair', 'tvtc', 'excel', 'odoo', 'smacc']) {
+  for (const id of ['atai', 'namaa', 'al-otair', 'tvtc', 'excel', 'odoo', 'smacc']) {
     expect(await page.locator(`img[src$="/images/logos/${id}.webp"]`).count()).toBeGreaterThan(0);
   }
 });

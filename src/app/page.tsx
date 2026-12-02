@@ -24,6 +24,7 @@ const companyOf = (id: string): Bi => p.experience.find((e) => e.id === id)!.com
 
 /** Logos supplied by the owner (see ASSETS.md for provenance). Taqaddam has none → neutral text. */
 const LOGOS: Record<string, {file: string; name: Bi}> = {
+  atai: {file: 'atai.webp', name: companyOf('atai')},
   namaa: {file: 'namaa.webp', name: companyOf('namaa')},
   'al-otair': {file: 'al-otair.webp', name: companyOf('al-otair')},
   tvtc: {file: 'tvtc.webp', name: {ar: 'المؤسسة العامة للتدريب التقني والمهني', en: 'Technical and Vocational Training Corporation'}},
@@ -170,7 +171,7 @@ export default function Page() {
               </picture>
             </figure>
             <ul className="logo-strip" role="list" aria-label="الجهات والأنظمة" data-label-ar="الجهات والأنظمة" data-label-en="Organisations and software">
-              {['namaa', 'al-otair', 'tvtc', 'excel', 'odoo', 'smacc'].map((id) => (
+              {['atai', 'namaa', 'al-otair', 'tvtc', 'excel', 'odoo', 'smacc'].map((id) => (
                 <li key={id}><Logo id={id} /></li>
               ))}
             </ul>
