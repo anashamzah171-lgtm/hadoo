@@ -37,7 +37,8 @@ export function monthYear(iso: string, l: Lang) {
   return `${MONTHS[l][m - 1]} ${y}`;
 }
 
-export const range = (start: string, end: string): Bi => ({
-  ar: `${monthYear(start, 'ar')} – ${monthYear(end, 'ar')}`,
-  en: `${monthYear(start, 'en')} – ${monthYear(end, 'en')}`,
+/** end = null means a current role ("Present" / "حتى الآن"). */
+export const range = (start: string, end: string | null): Bi => ({
+  ar: `${monthYear(start, 'ar')} – ${end ? monthYear(end, 'ar') : 'حتى الآن'}`,
+  en: `${monthYear(start, 'en')} – ${end ? monthYear(end, 'en') : 'Present'}`,
 });

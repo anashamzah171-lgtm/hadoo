@@ -15,6 +15,7 @@ All files below were supplied by the owner in the starter folder on 2026-12-02. 
 | Microsoft Excel icon | `public/images/logos/excel.webp` | Owner-supplied JPEG | ✅ Used |
 | Odoo logo | `public/images/logos/odoo.webp` | Owner-supplied JPEG | ✅ Used |
 | SMACC logo | `public/images/logos/smacc.webp` | Owner-supplied JPEG | ✅ Used |
+| Arabian Thermal Aire Industries (شركة ثير مال اير الصناعية العربية المحدودة) | — | No logo supplied. English name chosen by the owner (2026-12-02), matching a supplier-directory listing (projectsuppliers.net/en/company/631), not an official company source | Neutral text tile ("ث" / "A") |
 | Taqaddam | — | No logo supplied, official source unknown | Neutral text tile ("ت" / "T"); no logo shown |
 | Favicon | `public/favicon.svg` | Created: "AB" monogram in the site palette | ✅ |
 | Social preview | `public/og.png` (1200×630) | Rendered by `scripts/generate-og.mjs` from the portrait in use + profile data | ✅ |

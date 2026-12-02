@@ -25,6 +25,29 @@
   },
   "experience": [
     {
+      "id": "atai",
+      "company": {
+        "ar": "شركة ثير مال اير الصناعية العربية المحدودة",
+        "en": "Arabian Thermal Aire Industries Co. Ltd."
+      },
+      "role": {
+        "ar": "محاسب",
+        "en": "Accountant"
+      },
+      "start": "2026-09-17",
+      "end": null,
+      "duties": {
+        "ar": [
+          "إصدار الفواتير",
+          "المتابعة مع قسم الخدمات اللوجستية بخصوص الفواتير"
+        ],
+        "en": [
+          "Issue invoices",
+          "Follow up with the logistics services department on invoices"
+        ]
+      }
+    },
+    {
       "id": "namaa",
       "company": {
         "ar": "شركة نماء المنورة",

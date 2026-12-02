@@ -20,10 +20,12 @@ function readCvManifest(): CvManifest | null {
 }
 const cv = readCvManifest();
 
+const companyOf = (id: string): Bi => p.experience.find((e) => e.id === id)!.company;
+
 /** Logos supplied by the owner (see ASSETS.md for provenance). Taqaddam has none → neutral text. */
 const LOGOS: Record<string, {file: string; name: Bi}> = {
-  namaa: {file: 'namaa.webp', name: p.experience[0].company},
-  'al-otair': {file: 'al-otair.webp', name: p.experience[1].company},
+  namaa: {file: 'namaa.webp', name: companyOf('namaa')},
+  'al-otair': {file: 'al-otair.webp', name: companyOf('al-otair')},
   tvtc: {file: 'tvtc.webp', name: {ar: 'المؤسسة العامة للتدريب التقني والمهني', en: 'Technical and Vocational Training Corporation'}},
   excel: {file: 'excel.webp', name: {ar: 'مايكروسوفت إكسل', en: 'Microsoft Excel'}},
   odoo: {file: 'odoo.webp', name: {ar: 'أودو', en: 'Odoo'}},
@@ -214,7 +216,11 @@ export default function Page() {
                         <p className="company"><T v={e.company} /></p>
                         <p className="meta"><time dateTime={e.start}><T v={range(e.start, e.end)} /></time></p>
                       </div>
-                      <span className="logo-tile"><Logo id={e.id} /></span>
+                      {LOGOS[e.id] ? (
+                        <span className="logo-tile"><Logo id={e.id} /></span>
+                      ) : (
+                        <span className="logo-tile text" aria-hidden="true"><T v={{ar: e.company.ar.replace(/^شركة\s+/, '').slice(0, 1), en: e.company.en.slice(0, 1)}} /></span>
+                      )}
                     </div>
                     <Both render={(l) => (
                       <ul className="duties">{e.duties[l].map((d) => <li key={d}>{d}</li>)}</ul>

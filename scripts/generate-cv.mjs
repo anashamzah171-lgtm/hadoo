@@ -62,7 +62,7 @@ function html(l) {
 <style>${fontCss}
 @page{size:A4;margin:12mm 14mm 11mm}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Plex Arabic",sans-serif;color:#1a1a1a;font-size:9.6pt;line-height:${t('1.6', '1.42')}}
+body{margin:0;font-family:"Plex Arabic",sans-serif;color:#1a1a1a;font-size:9.6pt;line-height:${t('1.55', '1.42')}}
 header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:8px;border-bottom:2px solid #111}
 h1{margin:0;font-size:22pt;line-height:1.2;font-weight:700;letter-spacing:${t('0', '-.01em')}}
 .title{margin:2px 0 0;font-size:12pt;font-weight:600;color:#333}
@@ -95,7 +95,7 @@ li{margin:1px 0}
 <p>${esc(p.objective[l])}</p>
 
 <h2>${t('الخبرات المهنية', 'Work Experience')}</h2>
-${p.experience.map((x) => `<div class="job"><div class="job-head"><h3>${esc(x.role[l])}</h3><span class="dates">${my(x.start, l)} – ${my(x.end, l)}</span></div>
+${p.experience.map((x) => `<div class="job"><div class="job-head"><h3>${esc(x.role[l])}</h3><span class="dates">${my(x.start, l)} – ${x.end ? my(x.end, l) : t('حتى الآن', 'Present')}</span></div>
 <p class="org">${esc(x.company[l])}</p>${list(x.duties[l])}</div>`).join('')}
 
 <h2>${t('التعليم', 'Education')}</h2>
@@ -106,14 +106,10 @@ ${p.experience.map((x) => `<div class="job"><div class="job-head"><h3>${esc(x.ro
 <h2>${t('المهارات المحاسبية', 'Accounting Skills')}</h2>
 <p class="inline">${p.skills[l].map(esc).join(' • ')}</p>
 
-<h2>${t('البرامج والأنظمة', 'Software')}</h2>
-<p class="inline">${p.software.map((s) => esc(s[l])).join(' • ')}</p>
-
-<h2>${t('المهارات الشخصية', 'Personal Skills')}</h2>
-<p class="inline">${p.soft[l].map(esc).join(' • ')}</p>
-
-<h2>${t('اللغات', 'Languages')}</h2>
-<p class="inline">${p.languages[l].map(esc).join(' • ')}</p>
+<h2>${t('معلومات إضافية', 'Additional Information')}</h2>
+<p class="inline"><strong>${t('البرامج والأنظمة', 'Software')}:</strong> ${p.software.map((x) => esc(x[l])).join(' • ')}</p>
+<p class="inline"><strong>${t('المهارات الشخصية', 'Personal Skills')}:</strong> ${p.soft[l].map(esc).join(' • ')}</p>
+<p class="inline"><strong>${t('اللغات', 'Languages')}:</strong> ${p.languages[l].map(esc).join(' • ')}</p>
 </body></html>`;
 }
 
