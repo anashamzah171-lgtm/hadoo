@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {preload} from 'react-dom';
 import path from 'node:path';
 import p from '../data/profile.json';
 import contact from '../data/contact.public.json';
@@ -129,6 +130,12 @@ const Chips = ({items}: {items: string[]}) => (
 /* ---------- page ---------- */
 
 export default function Page() {
+  // LCP element: let the browser start fetching the right-sized portrait from <head>, before CSS/JS
+  preload(asset('/images/portrait.webp'), {
+    as: 'image', fetchPriority: 'high', type: 'image/webp',
+    imageSrcSet: `${asset('/images/portrait-340.webp')} 340w, ${asset('/images/portrait-480.webp')} 480w, ${asset('/images/portrait-560.webp')} 560w, ${asset('/images/portrait.webp')} 751w`,
+    imageSizes: '(max-width: 767px) min(calc(0.8 * (100vw - 74px)), 340px), min(40vw, 520px)',
+  });
   const exp = p.experience; // most recent first
   const current = exp.find((e) => !e.end);
   const total = exp.length;
@@ -193,7 +200,7 @@ export default function Page() {
             <figure className="hero-portrait">
               <picture>
                 <source
-                  srcSet={`${asset('/images/portrait-340.webp')} 340w, ${asset('/images/portrait-560.webp')} 560w, ${asset('/images/portrait.webp')} 751w`}
+                  srcSet={`${asset('/images/portrait-340.webp')} 340w, ${asset('/images/portrait-480.webp')} 480w, ${asset('/images/portrait-560.webp')} 560w, ${asset('/images/portrait.webp')} 751w`}
                   sizes="(max-width: 767px) min(calc(0.8 * (100vw - 74px)), 340px), min(40vw, 520px)"
                   type="image/webp"
                 />
