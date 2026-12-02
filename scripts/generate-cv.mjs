@@ -85,7 +85,7 @@ li{margin:1px 0}
 <h1>${esc(p.name[l])}</h1>
 <p class="title">${esc(p.title[l])}</p>
 <p class="contact">${contactBits.join(' &nbsp;|&nbsp; ')}</p>
-<p class="contact">${[`${t('الجنسية', 'Nationality')}: ${esc(p.nationality[l])}`, url ? `${t('الموقع الشخصي', 'Portfolio')}: <bdi dir="ltr" class="nowrap">${esc(url.replace(/^https:\/\//, ''))}</bdi>` : ''].filter(Boolean).join(' &nbsp;|&nbsp; ')}</p>
+<p class="contact">${t('الجنسية', 'Nationality')}: ${esc(p.nationality[l])}</p>
 </div>${qrDataUrl ? `<div class="qr"><img src="${qrDataUrl}" alt="QR code: ${esc(url)}"></div>` : ''}</header>
 
 <h2>${t('النبذة المهنية', 'Professional Summary')}</h2>
